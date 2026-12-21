@@ -2,7 +2,7 @@
 
 融合新闻互动 H5 · 第一人称 · 双线抉择 · 暗调写实插画
 
-在线地址：<https://guchengyue1226.github.io/d-line-h5/>
+在线地址：<https://guchengyue1226.github.io/d-line-h5/>（GitHub Pages，长期发布，不设到期时间）
 
 ## 作品说明
 
@@ -43,9 +43,18 @@ node verify-qr.mjs             # 用 jsQR 解码校验二维码 PNG
 
 `qa.mjs` 覆盖 390×844 与 360×640 两个尺寸，包括完整 A 线、重走 B 线、手势失败重试、两处结局、档案解锁与刷新后持久化。Web 服务器可用 `python -m http.server 8800 --directory dist --bind 127.0.0.1` 启动。
 
+线上回归可通过环境变量指向 GitHub Pages 地址：
+
+```powershell
+$env:H5_URL = 'https://guchengyue1226.github.io/d-line-h5/'
+node qa.mjs
+```
+
+2026-12-21 已在上述线上地址完整运行两轮尺寸回归，全部断言通过、无浏览器错误。
+
 ## 部署与二维码
 
-- 公网发布使用 GitHub Pages（公开仓库 `guchengyue1226/d-line-h5`，发布分支 `main` 根目录）。
+- 公网发布使用 GitHub Pages（公开仓库 [guchengyue1226/d-line-h5](https://github.com/guchengyue1226/d-line-h5)，发布分支 `main` 根目录），页面不设到期时间。
 - 二维码与海报位于 `deliverables/`：`qr-code.png`（1600×1600）、`qr-code-bw.png`（1600×1600 黑白）、`qr-poster.png`（2400×3360）、`qr-poster.html`、`qr-verification.json`。
 - 三个二维码文件指向同一个 GitHub Pages 地址。`verify-qr.mjs` 会在多种缩放尺寸下解码，结果写入 `qr-verification.json`。
 
@@ -57,4 +66,5 @@ node verify-qr.mjs             # 用 jsQR 解码校验二维码 PNG
 - `qa.mjs`、`qa/`：浏览器回归脚本与截图
 - `deliverables/`：最终二维码、海报和校验结果
 - `tools/`：GitHub 设备码登录与 Pages 部署脚本（不包含令牌）
-- `deploy.json`：此前 ship.page 试发布记录（旧链接，非本次正式地址）
+- `deploy.json`：当前 GitHub Pages 发布记录（不含令牌）
+- `deploy.ship-page.json`：此前 ship.page 试发布记录（旧链接，仅留档，二维码不使用）
