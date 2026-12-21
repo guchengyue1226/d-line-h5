@@ -67,4 +67,3 @@ node qa.mjs
 - `deliverables/`：最终二维码、海报和校验结果
 - `tools/`：GitHub 设备码登录与 Pages 部署脚本（不包含令牌）
 - `deploy.json`：当前 GitHub Pages 发布记录（不含令牌）
-- `deploy.ship-page.json`：此前 ship.page 试发布记录（旧链接，仅留档，二维码不使用）
